@@ -1,0 +1,57 @@
+# Render.com Configuration for Deployment
+services:
+  - type: web
+    name: dentalcore-api
+    runtime: docker
+    repo: https://github.com/YOUR_USERNAME/YOUR_REPO.git
+    branch: main
+    
+    # Build
+    dockerfile: ./Dockerfile
+    dockerfilePath: ./
+    
+    # Environment Variables
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_PORT
+        value: 10000
+      - key: MYSQL_HOST
+        value: your-mysql-host.render.com
+      - key: MYSQL_PORT
+        value: 3306
+      - key: MYSQL_USER
+        value: dentalcore_user
+      - key: MYSQL_PASSWORD
+        generateValue: true  # رندر پسورد خودکار میسازد
+      - key: MYSQL_DATABASE
+        value: dentalcore
+      - key: VITE_API_BASE_URL
+        value: /api
+      - key: VITE_API_PROXY_TARGET
+        value: https://your-service-name.onrender.com
+
+    # Health Check
+    healthCheckPath: /api/health
+    healthCheckInterval: 30
+
+    # Auto-deploy
+    autoDeploy: true
+
+  # MySQL Database Service (اختیاری - اگر Render MySQL استفاده کنی)
+  - type: pserv
+    name: dentalcore-db
+    runtime: mysql
+    mysqlVersion: "8.0"
+    disk:
+      name: mysql_data
+      sizeGb: 10
+    envVars:
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+      - key: MYSQL_DATABASE
+        value: dentalcore
+      - key: MYSQL_USER
+        value: dentalcore_user
+      - key: MYSQL_PASSWORD
+        generateValue: true
