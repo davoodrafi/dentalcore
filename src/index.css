@@ -1,0 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-digital: "Orbitron", monospace;
+  
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+
+  --color-slate-150: #e8edf5;
+  --color-slate-350: #9aa8ba;
+  --color-slate-505: #5f6a7d;
+  --color-slate-705: #334155;
+  --color-slate-750: #273548;
+  --color-slate-850: #162235;
+  --color-slate-905: #0f1726;
+  --color-rose-150: #ffe0e8;
+  --color-rose-450: #fb7185;
+  --color-rose-650: #be123c;
+
+  /* Scaled text variables (Growth of 20% normalized against the 1.1x root HTML scaling) */
+  --text-xs: 0.8182rem;
+  --text-sm: 0.9545rem;
+  --text-base: 1.0909rem;
+  --text-lg: 1.2273rem;
+  --text-xl: 1.3636rem;
+  --text-2xl: 1.6364rem;
+  --text-3xl: 2.0455rem;
+  --text-4xl: 2.4545rem;
+  --text-5xl: 3.2727rem;
+}
+
+:root {
+  --brand-50: #eaf7ff;
+  --brand-100: #d8efff;
+  --brand-500: #0f6abf;
+  --brand-600: #2ea8ff;
+  --brand-700: #0a4f93;
+
+  --bg-app: #dcefff;
+  --bg-card: #eef8ff;
+  --bg-input: #f4fbff;
+  --text-main: #0a3f72;
+  --text-secondary: #2a628f;
+  --text-muted: #4f7fa5;
+  --border-color: #b9dbf5;
+  --bg-hover: #d3ebff;
+}
+
+.dark {
+  --brand-50: #112544;
+  --brand-100: #163158;
+  --brand-500: #64CCC5; /* Navy Blue changes to beautiful Teal/Sky Accent in Dark mode */
+  --brand-600: #4B6E94; /* Sky Blue */
+  --brand-700: #F1F5F9;
+
+  --bg-app: #0F2C59;     /* Ultra premium navy blue as the darkest theme color */
+  --bg-card: #153460;    /* Smooth dark-blue card containers to ensure low-contrast layout integration */
+  --bg-input: #0D2245;   /* Secure deep-blue input field backgrounds */
+  --text-main: #F1F5F9;
+  --text-secondary: #94A3B8; /* Muted secondary sky-slate text */
+  --text-muted: #5C6E8A;     /* Soft secondary gray-slate labels */
+  --border-color: var(--bg-app);  /* Ultra premium matching background border color to ensure cohesive integration */
+  --bg-hover: #1C457D;
+  color-scheme: dark;
+}
+
+/* Custom styling for dental system under Natural Tones */
+body {
+  font-family: var(--font-sans);
+  direction: rtl;
+  background-color: var(--bg-app);
+  background-image: radial-gradient(circle at 12% 8%, rgba(46, 168, 255, 0.2), transparent 35%), radial-gradient(circle at 90% 18%, rgba(120, 204, 255, 0.22), transparent 40%), linear-gradient(160deg, #dcefff 0%, #eaf6ff 38%, #d6ecff 100%);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
+}
+
+/* Elegant and readable custom font adjustments */
+* {
+  font-family: var(--font-sans);
+}
+
+.font-mono, .font-mono * {
+  font-family: var(--font-mono) !important;
+}
+
+.font-digital, .font-digital * {
+  font-family: var(--font-digital) !important;
+}
+
+/* Global Light Mode Blue Overrides */
+.light .bg-white,
+.light .bg-slate-50,
+.light .bg-slate-100,
+.light .bg-slate-200,
+.light .bg-\[\#FAF9F6\],
+.light .bg-\[\#FAF9F6\]\/50,
+.light .bg-\[\#FAF9F6\]\/30,
+.light .bg-\[\#FAF9F6\]\/10,
+.light .bg-\[\#F2F0E9\],
+.light .bg-\[\#F2F0E9\]\/30,
+.light .bg-\[\#F2F0E9\]\/20,
+.light .bg-\[\#F2F0E9\]\/10,
+.light .bg-\[\#F2F0E9\]\/55,
+.light [class*="bg-[#FAF9F6]"],
+.light [class*="bg-[#F2F0E9]"],
+.light [class*="bg-[#FAF9F6]/"],
+.light [class*="bg-[#F2F0E9]/"] {
+  background-color: var(--bg-card) !important;
+}
+
+.light .bg-\[\#0F2C59\],
+.light .bg-\[\#133C75\],
+.light .bg-\[\#133F7D\],
+.light .bg-\[\#0D2245\],
+.light .bg-\[\#1B4B8F\] {
+  background-color: #2f8fdc !important;
+}
+
+.light .text-white,
+.light .text-sky-100,
+.light .text-sky-200\/80 {
+  color: #f7fcff !important;
+}
+
+.light .text-slate-800,
+.light .text-slate-700,
+.light .text-slate-600 {
+  color: var(--text-main) !important;
+}
+
+.light .text-slate-500,
+.light .text-slate-400 {
+  color: var(--text-secondary) !important;
+}
+
+.light .bg-brand-50,
+.light .bg-\[\#EEF3FA\],
+.light [class*="bg-[#EEF3FA]"] {
+  background-color: rgba(46, 168, 255, 0.12) !important;
+  color: #0a4f93 !important;
+  border-color: rgba(46, 168, 255, 0.24) !important;
+}
+
+.light .bg-brand-100 {
+  background-color: rgba(46, 168, 255, 0.16) !important;
+  color: #0a4f93 !important;
+}
+
+.light .text-brand-700 {
+  color: #0a4f93 !important;
+}
+
+.light input,
+.light select,
+.light textarea {
+  background-color: var(--bg-input) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+.light button {
+  transition: all 0.15s ease-in-out;
+}
+
+.light button:hover:not(:disabled) {
+  background-color: var(--bg-hover) !important;
+}
+
+.light .hover\:bg-slate-50:hover,
+.light .hover\:bg-\[\#FAF9F6\]:hover,
+.light .hover\:bg-\[\#F2F0E9\]\/50:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Flawless Global Dark Mode CSS Overrides */
+.dark .bg-white,
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-slate-200,
+.dark .bg-\[\#FAF9F6\],
+.dark .bg-\[\#FAF9F6\]\/50,
+.dark .bg-\[\#FAF9F6\]\/30,
+.dark .bg-\[\#FAF9F6\]\/10,
+.dark .bg-\[\#F2F0E9\],
+.dark .bg-\[\#F2F0E9\]\/30,
+.dark .bg-\[\#F2F0E9\]\/20,
+.dark .bg-\[\#F2F0E9\]\/10,
+.dark .bg-\[\#F2F0E9\]\/55,
+.dark [class*="bg-[#FAF9F6]"],
+.dark [class*="bg-[#F2F0E9]"],
+.dark [class*="bg-[#FAF9F6]/"],
+.dark [class*="bg-[#F2F0E9]/"] {
+  background-color: var(--bg-card) !important;
+}
+
+.dark .bg-brand-50, 
+.dark .bg-\[\#EEF3FA\],
+.dark [class*="bg-[#EEF3FA]"] {
+  background-color: rgba(100, 204, 197, 0.08) !important;
+  color: #64CCC5 !important;
+  border-color: rgba(100, 204, 197, 0.2) !important;
+}
+
+.dark .text-brand-700 {
+  color: #CBD5E1 !important;
+}
+
+.border,
+.border-t,
+.border-b,
+.border-l,
+.border-r,
+.border-\[\#E5E4DE\],
+.border-slate-100,
+.border-slate-150,
+.border-slate-200,
+.border-slate-300,
+.border-dashed,
+[class*="border-[#E5E4DE]"] {
+  border-color: var(--border-color) !important;
+}
+
+.dark .text-slate-800, .dark .text-slate-700, .dark .text-slate-600 {
+  color: var(--text-main) !important;
+}
+
+.dark .text-slate-500, .dark .text-slate-400 {
+  color: var(--text-secondary) !important;
+}
+
+.dark input, .dark select, .dark textarea {
+  background-color: var(--bg-input) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+.dark .bg-slate-100 {
+  background-color: var(--bg-hover) !important;
+}
+
+.dark button {
+  transition: all 0.15s ease-in-out;
+}
+
+.dark button:hover:not(:disabled) {
+  background-color: var(--bg-hover) !important;
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-\[\#FAF9F6\]:hover,
+.dark .hover\:bg-\[\#F2F0E9\]\/50:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+.dark .text-slate-100 {
+  color: var(--text-main) !important;
+}
+
+.dark .bg-amber-50\/50, .dark .bg-amber-50, .dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+  border-color: rgba(245, 158, 11, 0.25) !important;
+  color: #FBBF24 !important;
+}
+
+.dark .bg-rose-50, .dark .bg-rose-50\/50, .dark .bg-rose-50\/10 {
+  background-color: rgba(244, 63, 94, 0.08) !important;
+  color: #FB7185 !important;
+  border-color: rgba(244, 63, 94, 0.2) !important;
+}
+
+.dark .hover\:bg-rose-50:hover {
+  background-color: rgba(244, 63, 94, 0.12) !important;
+}
+
+.dark .text-rose-600 {
+  color: #FB7185 !important;
+}
+
+.dark .border-rose-100, .dark .border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.2) !important;
+}
+
+.dark .bg-brand-500\/10 {
+  background-color: rgba(100, 204, 197, 0.12) !important;
+  color: #64CCC5 !important;
+}
+
+.dark .text-brand-600 {
+  color: #64CCC5 !important;
+}
+
+.dark .bg-brand-100 {
+  background-color: rgba(79, 112, 156, 0.15) !important;
+  color: #CBD5E1 !important;
+}
+
+/* Warm, gentle grid borders */
+.calendar-grid {
+  background-image: linear-gradient(#E2E8F0 1px, transparent 1px),
+                    linear-gradient(90deg, #E2E8F0 1px, transparent 1px);
+  background-size: 100% 48px, 14.28% 100%;
+}
+
+.dark .calendar-grid {
+  background-image: linear-gradient(var(--border-color) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EEF3FA;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0F1C34;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Global 10% Layout and Spacing Scale */
+html {
+  font-size: 110% !important;
+}
+
+/* Global 20% Scale for custom arbitrary pixel-based text rules in Tailwind */
+[class*="text-[9px]"] { font-size: 10.8px !important; }
+[class*="text-[9.5px]"] { font-size: 11.4px !important; }
+[class*="text-[10px]"] { font-size: 12px !important; }
+[class*="text-[11px]"] { font-size: 13.2px !important; }
+[class*="text-[11.5px]"] { font-size: 13.8px !important; }
+[class*="text-[12px]"] { font-size: 14.4px !important; }
+[class*="text-[12.5px]"] { font-size: 15px !important; }
+[class*="text-[13px]"] { font-size: 15.6px !important; }
+[class*="text-[14px]"] { font-size: 16.8px !important; }
+[class*="text-[15px]"] { font-size: 18px !important; }
+[class*="text-[16px]"] { font-size: 19.2px !important; }
+

@@ -1,0 +1,6 @@
+{
+  "name": "DentalCore Behsa",
+  "description": "سامانه مدیریت یکپارچه کلینیک دندانپزشکی بهسا با تقویم نوبت‌دهی هوشمند، پرونده الکترونیک، دنتال چارت تعاملی و طرح درمان",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
